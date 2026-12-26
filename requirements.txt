@@ -5,3 +5,4 @@ sqlalchemy>=2
 PyJWT
 httpx
 python-dotenv
+psycopg2-binary
