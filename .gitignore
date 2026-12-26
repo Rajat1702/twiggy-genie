@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+twiggy.db
+*.sqlite3
+eval_results.json
+.pytest_cache/
+eval_errors.log
+*.sqlite
