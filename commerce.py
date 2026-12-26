@@ -16,9 +16,14 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 database_url = os.getenv("DATABASE_URL", "sqlite:///twiggy.db")
 
 # Render may provide the URL with the postgres:// prefix.
+# Normalize Render PostgreSQL URLs for psycopg2.
 if database_url.startswith("postgres://"):
     database_url = database_url.replace(
-        "postgres://", "postgresql://", 1
+        "postgres://", "postgresql+psycopg2://", 1
+    )
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://", "postgresql+psycopg2://", 1
     )
 
 engine = create_engine(
