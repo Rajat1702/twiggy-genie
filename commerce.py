@@ -12,10 +12,24 @@ load_dotenv()
 from sqlalchemy import JSON, create_engine, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 
+
+database_url = os.getenv("DATABASE_URL", "sqlite:///twiggy.db")
+
+# Render may provide the URL with the postgres:// prefix.
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://", "postgresql://", 1
+    )
+
 engine = create_engine(
-    os.getenv("DATABASE_URL", "sqlite:///twiggy.db"),
-    connect_args={"check_same_thread": False} if os.getenv("DATABASE_URL", "").startswith("sqlite") or not os.getenv("DATABASE_URL") else {},
+    database_url,
+    connect_args=(
+        {"check_same_thread": False}
+        if database_url.startswith("sqlite")
+        else {}
+    )
 )
+
 
 class Base(DeclarativeBase):
     pass
